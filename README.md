@@ -28,51 +28,51 @@ Paperkite is an MVC e-commerce catalog built with Node.js, Express, EJS, MongoDB
 ## Folder Structure
 
 ```text
-config/
-  db.js
-models/
-  userModel.js
-  productModel.js
-  categoryModel.js
-controllers/
-  authController.js
-  productController.js
-  categoryController.js
-routes/
-  authRoutes.js
-  productRoutes.js
-  categoryRoutes.js
-middleware/
-  authMiddleware.js
-  roleMiddleware.js
-views/
-  partials/
-    navbar.ejs
-    footer.ejs
-  auth/
-    login.ejs
-    register.ejs
-  products/
-    productList.ejs
-    myProducts.ejs
-    productForm.ejs
-    productItem.ejs
-  categories/
-    categoryList.ejs
-  error.ejs
-public/
-  css/
-    style.css
-  js/
-    main.js
-data/
-  data.js
-app.js
-.env
-.env.example
-.gitignore
-package.json
-README.md
+paperkite/
+├── config/
+│   └── db.js                    # MongoDB connection
+├── models/                      # Mongoose schemas
+│   ├── userModel.js
+│   ├── productModel.js
+│   └── categoryModel.js
+├── controllers/                 # Request handling logic
+│   ├── authController.js
+│   ├── productController.js
+│   └── categoryController.js
+├── routes/                      # URL mapping
+│   ├── authRoutes.js
+│   ├── productRoutes.js
+│   └── categoryRoutes.js
+├── middleware/
+│   ├── authMiddleware.js        # JWT verification
+│   └── roleMiddleware.js        # Role-based access
+├── views/                       # EJS templates
+│   ├── partials/
+│   │   ├── navbar.ejs
+│   │   └── footer.ejs
+│   ├── auth/
+│   │   ├── login.ejs
+│   │   └── register.ejs
+│   ├── products/
+│   │   ├── productList.ejs
+│   │   ├── myProducts.ejs
+│   │   ├── productForm.ejs
+│   │   └── productItem.ejs
+│   ├── categories/
+│   │   └── categoryList.ejs
+│   └── error.ejs
+├── public/                      # Static files
+│   ├── css/
+│   │   └── style.css
+│   └── js/
+│       └── main.js
+├── data/
+│   └── data.js                  # Starting data
+├── app.js                       # Entry point
+├── .env.example
+├── .gitignore
+├── package.json
+└── README.md
 ```
 
 ## Setup Steps
