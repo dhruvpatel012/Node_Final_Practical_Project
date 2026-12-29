@@ -1,4 +1,4 @@
-# Paperkite — Desk & Stationery Store
+# Paperkite - Desk & Stationery Store
 
 Paperkite is an MVC e-commerce catalog built with Node.js, Express, EJS, MongoDB, and Mongoose. Users can browse, filter, and manage stationery products with JWT cookie authentication and server-enforced role permissions.
 
