@@ -1,0 +1,79 @@
+<%- include('../partials/navbar', { title: title }) %>
+
+<section class="auth-section">
+  <div class="auth-card">
+    <div class="auth-header">
+      <h1>Create account</h1>
+      <p>Join Paperkite to add and manage your own desk listings.</p>
+    </div>
+
+    <% if (error) { %>
+      <div class="alert alert-error" role="alert">
+        <span><%= error %></span>
+      </div>
+    <% } %>
+
+    <form action="/register" method="POST" class="form-stack" novalidate>
+      <div class="field">
+        <label for="username">Username</label>
+        <input
+          type="text"
+          id="username"
+          name="username"
+          value="<%= formValues.username || '' %>"
+          autocomplete="username"
+          minlength="3"
+          maxlength="30"
+          required
+          class="<%= fieldErrors.username ? 'input-error' : '' %>"
+          placeholder="e.g. aarav.desk"
+        />
+        <span class="field-hint">3–30 characters. Letters, numbers, dots, underscores, or hyphens.</span>
+        <% if (fieldErrors.username) { %>
+          <span class="field-error"><%= fieldErrors.username %></span>
+        <% } %>
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <input
+          type="password"
+          id="password"
+          name="password"
+          autocomplete="new-password"
+          minlength="6"
+          required
+          class="<%= fieldErrors.password ? 'input-error' : '' %>"
+          placeholder="At least 6 characters"
+        />
+        <% if (fieldErrors.password) { %>
+          <span class="field-error"><%= fieldErrors.password %></span>
+        <% } %>
+      </div>
+
+      <div class="field">
+        <label for="confirmPassword">Confirm password</label>
+        <input
+          type="password"
+          id="confirmPassword"
+          name="confirmPassword"
+          autocomplete="new-password"
+          required
+          class="<%= fieldErrors.confirmPassword ? 'input-error' : '' %>"
+          placeholder="Re-enter your password"
+        />
+        <% if (fieldErrors.confirmPassword) { %>
+          <span class="field-error"><%= fieldErrors.confirmPassword %></span>
+        <% } %>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block">Create account</button>
+    </form>
+
+    <p class="auth-switch">
+      Already have an account? <a href="/login">Sign in</a>
+    </p>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

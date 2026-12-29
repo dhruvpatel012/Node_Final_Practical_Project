@@ -1,0 +1,32 @@
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <svg width="20" height="20" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <path d="M4 15.5L27.5 4.5L18.5 28L13.5 18.5L4 15.5Z" fill="#2447F9" />
+          <path d="M13.5 18.5L18.5 28L11.2 22.8L13.5 18.5Z" fill="#FFB000" />
+        </svg>
+        <span class="footer-name">Paperkite</span>
+        <span class="footer-sep">&middot;</span>
+        <span class="footer-tagline">Desk &amp; stationery catalog</span>
+      </div>
+      <p class="footer-copy">&copy; <%= new Date().getFullYear() %> Paperkite</p>
+    </div>
+  </footer>
+
+  <!-- Custom accessible confirmation modal for destructive actions -->
+  <div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle" aria-describedby="confirmMessage" hidden>
+    <div class="modal-card">
+      <h2 class="modal-title" id="confirmTitle">Confirm deletion</h2>
+      <p class="modal-message" id="confirmMessage">Are you sure you want to delete this item? This cannot be undone.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" id="confirmCancel">Cancel</button>
+        <button type="button" class="btn btn-danger" id="confirmAccept">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,174 @@
+<%- include('../partials/navbar', { title: title }) %>
+
+<section class="container page-section">
+  <div class="form-page-wrap">
+    <a href="/products" class="back-link">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="15 18 9 12 15 6" />
+      </svg>
+      Back to Products
+    </a>
+
+    <div class="form-card">
+      <div class="form-card-header">
+        <h1><%= mode === 'edit' ? 'Edit Product' : 'Add Product' %></h1>
+        <p>
+          <%= mode === 'edit'
+            ? 'Update the details below and save your changes.'
+            : 'Fill in the details to publish a new stationery item.' %>
+        </p>
+      </div>
+
+      <% if (error) { %>
+        <div class="alert alert-error" role="alert">
+          <span><%= error %></span>
+        </div>
+      <% } %>
+
+      <% if (categories.length === 0) { %>
+        <div class="alert alert-warning" role="status">
+          <span>No categories exist yet. An admin needs to create a category before products can be added.</span>
+        </div>
+      <% } %>
+
+      <form action="<%= formAction %>" method="POST" class="form-stack" novalidate>
+        <div class="field">
+          <label for="name">Product name <span class="req">*</span></label>
+          <input
+            type="text"
+            id="name"
+            name="name"
+            value="<%= formValues.name || '' %>"
+            maxlength="100"
+            required
+            class="<%= fieldErrors.name ? 'input-error' : '' %>"
+            placeholder="e.g. Grid Hardcover Notebook A5"
+          />
+          <% if (fieldErrors.name) { %>
+            <span class="field-error"><%= fieldErrors.name %></span>
+          <% } %>
+        </div>
+
+        <div class="field">
+          <label for="category">Category <span class="req">*</span></label>
+          <select
+            id="category"
+            name="category"
+            required
+            class="<%= fieldErrors.category ? 'input-error' : '' %>"
+          >
+            <option value="">Select a category</option>
+            <% categories.forEach(function(cat) { %>
+              <option
+                value="<%= cat._id %>"
+                <%= formValues.category === cat._id.toString() ? 'selected' : '' %>
+              ><%= cat.name %></option>
+            <% }); %>
+          </select>
+          <% if (fieldErrors.category) { %>
+            <span class="field-error"><%= fieldErrors.category %></span>
+          <% } %>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="price">Price (&#8377;) <span class="req">*</span></label>
+            <input
+              type="number"
+              id="price"
+              name="price"
+              value="<%= formValues.price !== undefined ? formValues.price : '' %>"
+              min="0"
+              step="0.01"
+              required
+              class="<%= fieldErrors.price ? 'input-error' : '' %>"
+              placeholder="499"
+            />
+            <% if (fieldErrors.price) { %>
+              <span class="field-error"><%= fieldErrors.price %></span>
+            <% } %>
+          </div>
+
+          <div class="field">
+            <label for="stock">Stock quantity <span class="req">*</span></label>
+            <input
+              type="number"
+              id="stock"
+              name="stock"
+              value="<%= formValues.stock !== undefined ? formValues.stock : '' %>"
+              min="0"
+              step="1"
+              required
+              class="<%= fieldErrors.stock ? 'input-error' : '' %>"
+              placeholder="10"
+            />
+            <% if (fieldErrors.stock) { %>
+              <span class="field-error"><%= fieldErrors.stock %></span>
+            <% } %>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="imageUrl">Image URL</label>
+          <div class="image-input-group">
+            <div class="image-preview <%= formValues.imageUrl ? '' : 'is-placeholder' %>" id="imagePreviewBox">
+              <img
+                id="imagePreviewImg"
+                src="<%= formValues.imageUrl || '' %>"
+                alt="Preview"
+                data-preview-img
+              />
+              <span class="preview-fallback">
+                <svg width="20" height="20" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                  <path d="M4 15.5L27.5 4.5L18.5 28L13.5 18.5L4 15.5Z" stroke="#9AA3B2" stroke-width="2" stroke-linejoin="round" />
+                </svg>
+              </span>
+            </div>
+            <div class="image-input-control">
+              <input
+                type="url"
+                id="imageUrl"
+                name="imageUrl"
+                value="<%= formValues.imageUrl || '' %>"
+                class="<%= fieldErrors.imageUrl ? 'input-error' : '' %>"
+                placeholder="https://example.com/product.jpg"
+              />
+              <span class="field-hint">Optional. A placeholder is shown if left blank or if the image fails to load.</span>
+            </div>
+          </div>
+          <% if (fieldErrors.imageUrl) { %>
+            <span class="field-error"><%= fieldErrors.imageUrl %></span>
+          <% } %>
+        </div>
+
+        <div class="field">
+          <label for="description">Description</label>
+          <textarea
+            id="description"
+            name="description"
+            rows="4"
+            maxlength="600"
+            class="<%= fieldErrors.description ? 'input-error' : '' %>"
+            placeholder="Paper weight, dimensions, ink color, or materials..."
+          ><%= formValues.description || '' %></textarea>
+          <% if (fieldErrors.description) { %>
+            <span class="field-error"><%= fieldErrors.description %></span>
+          <% } %>
+        </div>
+
+        <div class="form-actions">
+          <a href="/products" class="btn btn-outline">Cancel</a>
+          <button
+            type="submit"
+            class="btn btn-primary"
+            <%= categories.length === 0 ? 'disabled' : '' %>
+          >
+            <%= mode === 'edit' ? 'Save changes' : 'Add product' %>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,160 @@
+<%- include('../partials/navbar', { title: title }) %>
+
+<section class="container page-section">
+  <div class="intro-strip">
+    <div class="intro-copy">
+      <h1>Categories</h1>
+      <p>
+        Browse store collections by desk type.
+        <span class="intro-count">
+          <%= categories.length %> <%= categories.length === 1 ? 'category' : 'categories' %>
+        </span>
+      </p>
+    </div>
+    <a href="/products" class="btn btn-outline">View all products</a>
+  </div>
+
+  <% if (message) { %>
+    <div class="alert alert-success" role="status">
+      <span><%= message %></span>
+      <button type="button" class="alert-close" data-dismiss-alert aria-label="Dismiss message">&times;</button>
+    </div>
+  <% } %>
+
+  <% if (error) { %>
+    <div class="alert alert-error" role="alert">
+      <span><%= error %></span>
+    </div>
+  <% } %>
+
+  <div class="<%= user && user.role === 'admin' ? 'categories-admin-layout' : 'categories-user-layout' %>">
+    <% if (user && user.role === 'admin') { %>
+      <aside class="category-form-panel">
+        <div class="form-card form-card-compact">
+          <div class="form-card-header">
+            <h2><%= editingCategory ? 'Edit Category' : 'Add Category' %></h2>
+            <p>
+              <%= editingCategory
+                ? 'Update "' + editingCategory.name + '".'
+                : 'Create a new shelf for organizing products.' %>
+            </p>
+          </div>
+
+          <form
+            action="<%= editingCategory ? '/categories/' + editingCategory._id : '/categories' %>"
+            method="POST"
+            class="form-stack"
+            novalidate
+          >
+            <div class="field">
+              <label for="catName">Category name <span class="req">*</span></label>
+              <input
+                type="text"
+                id="catName"
+                name="name"
+                value="<%= formValues.name || '' %>"
+                minlength="2"
+                maxlength="60"
+                required
+                class="<%= fieldErrors.name ? 'input-error' : '' %>"
+                placeholder="e.g. Notebooks"
+              />
+              <% if (fieldErrors.name) { %>
+                <span class="field-error"><%= fieldErrors.name %></span>
+              <% } %>
+            </div>
+
+            <div class="field">
+              <label for="catDesc">Description</label>
+              <textarea
+                id="catDesc"
+                name="description"
+                rows="3"
+                maxlength="240"
+                class="<%= fieldErrors.description ? 'input-error' : '' %>"
+                placeholder="Short summary for shoppers"
+              ><%= formValues.description || '' %></textarea>
+              <% if (fieldErrors.description) { %>
+                <span class="field-error"><%= fieldErrors.description %></span>
+              <% } %>
+            </div>
+
+            <div class="form-actions">
+              <% if (editingCategory) { %>
+                <a href="/categories" class="btn btn-outline">Cancel</a>
+              <% } %>
+              <button type="submit" class="btn btn-primary btn-block-mobile">
+                <%= editingCategory ? 'Save changes' : 'Add category' %>
+              </button>
+            </div>
+          </form>
+        </div>
+      </aside>
+    <% } %>
+
+    <div class="category-list-panel">
+      <% if (categories.length > 0) { %>
+        <div class="category-grid">
+          <% categories.forEach(function(cat) { %>
+            <article class="category-card <%= editingCategory && editingCategory._id.toString() === cat._id.toString() ? 'is-editing' : '' %>">
+              <div class="category-card-top">
+                <div>
+                  <h3 class="category-name"><%= cat.name %></h3>
+                  <p class="category-desc">
+                    <%= cat.description || 'No description added yet.' %>
+                  </p>
+                </div>
+                <span class="count-badge">
+                  <%= cat.productCount %> <%= cat.productCount === 1 ? 'item' : 'items' %>
+                </span>
+              </div>
+
+              <div class="category-card-actions">
+                <a href="/products?category=<%= cat._id %>" class="category-browse-link">
+                  Browse products
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12" />
+                    <polyline points="12 5 19 12 12 19" />
+                  </svg>
+                </a>
+
+                <% if (user && user.role === 'admin') { %>
+                  <div class="category-admin-btns">
+                    <a href="/categories?edit=<%= cat._id %>" class="btn btn-outline btn-sm">Edit</a>
+                    <form
+                      action="/categories/<%= cat._id %>/delete"
+                      method="POST"
+                      class="inline-form"
+                      data-confirm="Delete category &quot;<%= cat.name %>&quot;?"
+                      data-confirm-title="Delete category"
+                    >
+                      <button type="submit" class="btn btn-danger-ghost btn-sm">Delete</button>
+                    </form>
+                  </div>
+                <% } %>
+              </div>
+            </article>
+          <% }); %>
+        </div>
+      <% } else { %>
+        <div class="empty-state">
+          <div class="empty-icon" aria-hidden="true">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 6h16" />
+              <path d="M4 12h16" />
+              <path d="M4 18h10" />
+            </svg>
+          </div>
+          <h2>No categories yet</h2>
+          <p>
+            <%= user && user.role === 'admin'
+              ? 'Use the form to add your first stationery category.'
+              : 'Check back soon once an admin sets up store categories.' %>
+          </p>
+        </div>
+      <% } %>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

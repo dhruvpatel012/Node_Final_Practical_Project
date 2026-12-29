@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= typeof title !== 'undefined' && title ? title + ' - Paperkite' : 'Paperkite - Desk & Stationery' %></title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="<%= user ? '/products' : '/login' %>" class="brand" aria-label="Paperkite Home">
+        <svg class="brand-mark" width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <path d="M4 15.5L27.5 4.5L18.5 28L13.5 18.5L4 15.5Z" fill="#2447F9" />
+          <path d="M27.5 4.5L13.5 18.5L18.5 28L27.5 4.5Z" fill="#1733C9" />
+          <path d="M4 15.5L27.5 4.5L13.5 18.5L4 15.5Z" fill="#2447F9" />
+          <path d="M13.5 18.5L18.5 28L11.2 22.8L13.5 18.5Z" fill="#FFB000" />
+        </svg>
+        <span class="brand-wordmark">Paperkite</span>
+      </a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        id="navToggle"
+        aria-label="Toggle navigation menu"
+        aria-controls="navMenu"
+        aria-expanded="false"
+      >
+        <svg class="icon-menu" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+        <svg class="icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="5" y1="5" x2="19" y2="19" />
+          <line x1="19" y1="5" x2="5" y2="19" />
+        </svg>
+      </button>
+
+      <nav class="nav-menu" id="navMenu" aria-label="Main navigation">
+        <% if (user) { %>
+          <ul class="nav-links">
+            <li>
+              <a
+                href="/products"
+                class="nav-link <%= currentPath === '/products' || currentPath === '/products/' ? 'is-active' : '' %>"
+              >Products</a>
+            </li>
+            <li>
+              <a
+                href="/products/my"
+                class="nav-link <%= currentPath === '/products/my' ? 'is-active' : '' %>"
+              >My Products</a>
+            </li>
+            <li>
+              <a
+                href="/categories"
+                class="nav-link <%= currentPath.startsWith('/categories') ? 'is-active' : '' %>"
+              >Categories</a>
+            </li>
+            <li>
+              <a
+                href="/products/new"
+                class="nav-link nav-link-add <%= currentPath === '/products/new' ? 'is-active' : '' %>"
+              >
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+                  <line x1="12" y1="5" x2="12" y2="19" />
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                </svg>
+                Add Product
+              </a>
+            </li>
+          </ul>
+
+          <div class="nav-account">
+            <span class="nav-user">
+              <span class="nav-avatar" aria-hidden="true"><%= user.username.charAt(0).toUpperCase() %></span>
+              <span class="nav-username"><%= user.username %></span>
+              <% if (user.role === 'admin') { %>
+                <span class="role-badge">Admin</span>
+              <% } %>
+            </span>
+            <form action="/logout" method="POST" class="nav-logout-form">
+              <button type="submit" class="btn btn-outline btn-sm">Sign out</button>
+            </form>
+          </div>
+        <% } else { %>
+          <ul class="nav-links nav-links-guest">
+            <li>
+              <a
+                href="/login"
+                class="nav-link <%= currentPath === '/login' ? 'is-active' : '' %>"
+              >Login</a>
+            </li>
+            <li>
+              <a
+                href="/register"
+                class="btn btn-primary btn-sm"
+              >Register</a>
+            </li>
+          </ul>
+        <% } %>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-main">

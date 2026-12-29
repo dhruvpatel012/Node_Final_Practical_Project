@@ -1,0 +1,51 @@
+<%- include('../partials/navbar', { title: title }) %>
+
+<section class="container page-section">
+  <div class="intro-strip">
+    <div class="intro-copy">
+      <h1>My Products</h1>
+      <p>
+        Items listed by <strong><%= user.username %></strong>.
+        <span class="intro-count">
+          <%= products.length %> <%= products.length === 1 ? 'item' : 'items' %>
+        </span>
+      </p>
+    </div>
+    <a href="/products/new" class="btn btn-primary">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+        <line x1="12" y1="5" x2="12" y2="19" />
+        <line x1="5" y1="12" x2="19" y2="12" />
+      </svg>
+      Add Product
+    </a>
+  </div>
+
+  <% if (message) { %>
+    <div class="alert alert-success" role="status">
+      <span><%= message %></span>
+      <button type="button" class="alert-close" data-dismiss-alert aria-label="Dismiss message">&times;</button>
+    </div>
+  <% } %>
+
+  <% if (products.length > 0) { %>
+    <div class="product-grid">
+      <% products.forEach(function(product) { %>
+        <%- include('./productItem', { product: product, returnTo: returnTo }) %>
+      <% }); %>
+    </div>
+  <% } else { %>
+    <div class="empty-state">
+      <div class="empty-icon" aria-hidden="true">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 5v14" />
+          <path d="M5 12h14" />
+        </svg>
+      </div>
+      <h2>You haven't listed any products yet</h2>
+      <p>Add notebooks, pens, or desk organizers and they'll appear here for easy editing.</p>
+      <a href="/products/new" class="btn btn-primary">Add your first product</a>
+    </div>
+  <% } %>
+</section>
+
+<%- include('../partials/footer') %>
